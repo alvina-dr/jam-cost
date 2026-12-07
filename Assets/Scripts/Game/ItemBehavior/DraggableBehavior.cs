@@ -1,5 +1,7 @@
 using PrimeTween;
+using Sirenix.OdinInspector;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class DraggableBehavior : ItemBehavior
@@ -268,5 +270,11 @@ public class DraggableBehavior : ItemBehavior
         {
             _spriteRenderer.color = Color.white;
         }
+    }
+
+    [Button]
+    public void UpdateItemPointList()
+    {
+        ItemPointList = GetComponentsInChildren<ItemPoint>().ToList();
     }
 }
