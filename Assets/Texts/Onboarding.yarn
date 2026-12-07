@@ -5,10 +5,12 @@ ScoreBar: Your goal is to score points and reach the target score of the room.
 DepositBox: You earn points by putting carefully selected items in the <b>deposit box</b>.
 DepositBoxNumber: Each item is worth a specific amount of points. You can only choose <b>4</b> items.
 Lever: Once you have picked good items, you can pull on the lever to confirm your choice.
-Timer: Here you can see how many <b>seconds</b> you have left before the end of the <b>timer</b>.
-Timer: Pull the lever and score items as many time as you can before it reaches 0 !
+Timer: Here you can see how many <b>items</b> you have left in the crate.
+Timer: Choose carefully which items you put together to make the greatest score possible.
+Timer: Reach the score before the crate is empty !
 PlayButton: You can start whenever you want during your first round by pressing the <b>"play"</b> button.
-Pause: Also, by pressing <sprite name=Input_Space> you can <b>pause</b> the game if you need to take a break !
+Pause: Also, by pressing <sprite name=Input_Space> you can <b>pause</b> the game. 
+Pause: It's great to take a break or have a look at the bonus you have !
 ===
 title: Onboarding_GameScene_2
 ---
@@ -24,7 +26,7 @@ title: Onboarding_GameScene_3
 ---
 <<SetCharacterPicture>>
 Discard: Sometimes you can't find anything interesting or the <b>crate</b> is empty.
-Discard: When that happens, you can click on this <b>little guy</b> to get a new full crate !
+Discard: When that happens, you can click on this <b>little guy</b> to get a replacement of all the items you have discarded. 
 Timer: Careful though, you will loose a few seconds while the <b>crate</b> is being replaced.
 ===
 title: Onboarding_Powers
