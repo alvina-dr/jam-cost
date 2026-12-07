@@ -84,7 +84,7 @@ public class GS_Scavenging : GameState
 
     public bool TryAddItemToSelectedList(ItemBehavior itemBehavior)
     {
-        if (SelectedItemList.Count + 1 > GameManager.Instance.GetDepotSize()) return false;
+        //if (SelectedItemList.Count + 1 > GameManager.Instance.GetDepotSize()) return false;
 
         SelectedItemList.Add(itemBehavior);
         UpdateItemNumberText();

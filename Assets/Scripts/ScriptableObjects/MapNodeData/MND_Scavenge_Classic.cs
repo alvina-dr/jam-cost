@@ -23,6 +23,7 @@ public class MND_Scavenge_Classic : MapNodeData
             int random = Random.Range(1, 100);
             if (random < 50) itemBehavior.SetTag(ItemTagDirector.Instance.GetRandomItemTagData());
             itemBehavior.transform.position = new Vector3(Random.Range(-itemManager.SpawnZone.x / 2 + itemManager.Offset.x, itemManager.SpawnZone.x / 2 + itemManager.Offset.x), Random.Range(-itemManager.SpawnZone.y / 2 + itemManager.Offset.y, itemManager.SpawnZone.y / 2 + itemManager.Offset.y), i * -0.001f);
+            itemBehavior.transform.position += GameManager.Instance.CrateOverCheck.transform.position;
             itemBehavior.transform.eulerAngles = new Vector3(0, 0, Random.Range(-70, 70));
             itemBehavior.SetSortingOrder(itemManager.TopLayer + 2);
             itemManager.TopLayer += 2;

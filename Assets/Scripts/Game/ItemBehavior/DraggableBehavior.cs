@@ -1,4 +1,5 @@
-using DG.Tweening;
+using PrimeTween;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class DraggableBehavior : ItemBehavior
@@ -12,6 +13,12 @@ public class DraggableBehavior : ItemBehavior
     [SerializeField] private AudioClip _pickUpSound;
     [SerializeField] private AudioClip _trashItemSound;
     [SerializeField] private AudioClip _addToTicketSound;
+
+    public List<ItemPoint> ItemPointList = new();
+    public List<ItemSlot> ItemSlotList = new();
+
+    public List<ItemSlot> FormerItemSlotList = new();
+    
 
     public override void Setup(ItemData itemData)
     {
@@ -38,14 +45,16 @@ public class DraggableBehavior : ItemBehavior
             Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             transform.position = mouseWorldPosition + _dragOffset;
 
-            if (GameManager.Instance.DepotOverCheck.IsOver() || (Input.mousePosition.x >= Screen.width && Input.mousePosition.y >= 0 && Input.mousePosition.y <= Screen.height))
+            if (GridManager.Instance.CheckPlacementPossible(this))
             {
-                if (GameManager.Instance.ScavengingState.SelectedItemList.Count + 1 > GameManager.Instance.GetDepotSize()) _sellIcon.color = Color.grey;
-                else _sellIcon.color = Color.green;
                 SetSellIcon(true);
                 SetDestroyIcon(false);
-
             }
+            //if (GameManager.Instance.DepotOverCheck.IsOver() || (Input.mousePosition.x >= Screen.width && Input.mousePosition.y >= 0 && Input.mousePosition.y <= Screen.height))
+            //{
+            //    if (GameManager.Instance.ScavengingState.SelectedItemList.Count + 1 > GameManager.Instance.GetDepotSize()) _sellIcon.color = Color.grey;
+            //    else _sellIcon.color = Color.green;
+            //}
             else if (!GameManager.Instance.CrateOverCheck.IsOver())
             {
                 SetSellIcon(false);
@@ -111,8 +120,8 @@ public class DraggableBehavior : ItemBehavior
         _dragOffset = transform.position - Camera.main.ScreenToWorldPoint(Input.mousePosition);
         GameManager.Instance.SelectedItem = this;
         _collider.enabled = false;
-        transform.DOKill();
-        transform.DOScale(1.3f, .4f).SetEase(Ease.OutBack).SetUpdate(true);
+        PrimeTween.Tween.Scale(_spriteRenderer.transform, 1.3f, .4f, Ease.OutBack, useUnscaledTime:true);
+        PrimeTween.Tween.LocalRotation(transform, Quaternion.identity, .4f);
         gameObject.layer = LayerMask.NameToLayer("FrontItem");
         _spriteRenderer.sortingLayerName = "Front";
         _shadowSpriteRenderer.sortingLayerName = "Front";
@@ -138,8 +147,9 @@ public class DraggableBehavior : ItemBehavior
 
         if (GameManager.Instance.DepotOverCheck.IsOver())
         {
-            if (GameManager.Instance.ScavengingState.TryAddItemToSelectedList(this))
+            if (GridManager.Instance.TryGridPlacement(this))
             {
+                GameManager.Instance.ScavengingState.TryAddItemToSelectedList(this);
                 DropItem();
                 transform.parent = GameManager.Instance.DepotOverCheck.transform;
                 GameManager.Instance.ItemManager.ItemList.Remove(this);
@@ -147,37 +157,21 @@ public class DraggableBehavior : ItemBehavior
             }
             else
             {
-                GoBackToDumpster();
+                GoBackToPreviousPosition();
             }
         }
         else if (!GameManager.Instance.CrateOverCheck.IsOver())
         {
-            if (Input.mousePosition.x >= Screen.width && Input.mousePosition.y >= 0 && Input.mousePosition.y <= Screen.height)
-            {
-                if (GameManager.Instance.ScavengingState.TryAddItemToSelectedList(this))
-                {
-                    DropItem();
-                    GameManager.Instance.ItemManager.ItemList.Remove(this);
-                    AudioManager.Instance.PlaySFXSound(_addToTicketSound);
-                }
-                else
-                {
-                    GoBackToDumpster();
-                }
-            }
-            else
-            {
-                DestroyItem();
-                AudioManager.Instance.PlaySFXSound(_trashItemSound);
-            }
+            DestroyItem();
+            AudioManager.Instance.PlaySFXSound(_trashItemSound);
         }
         else
         {
             DropItem();
+            ClearOccupiedSlots();
             if (!GameManager.Instance.ItemManager.ItemList.Contains(this)) GameManager.Instance.ItemManager.ItemList.Add(this);
             transform.parent = GameManager.Instance.CrateOverCheck.transform;
         }
-
 
         GameManager.Instance.UpdateCrateItemCount();
     }
@@ -191,23 +185,48 @@ public class DraggableBehavior : ItemBehavior
         GameManager.Instance.ItemManager.TopLayer += 2;
         AudioManager.Instance.PlaySFXSound(_pickUpSound);
 
-        transform.DOKill();
-        transform.DOScale(1f, .3f).SetEase(Ease.InBack).SetUpdate(true).OnComplete(() =>
+        Tween.Scale(_spriteRenderer.transform, 1f, .3f, Ease.InBack, useUnscaledTime: true).OnComplete(() =>
         {
             _spriteRenderer.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
             _shadowSpriteRenderer.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
         });
     }
 
-    public void GoBackToDumpster()
+    public void GoBackToPreviousPosition()
     {
-        transform.DOMove(_startDragPosition, .5f).OnComplete(() =>
+        if (ItemSlotList.Count > 0)
         {
-            DropItem();
-        });
+            Vector3 offset = ItemSlotList[0].transform.position - ItemPointList[0].transform.position;
+            Tween.Position(transform, transform.position + offset, .5f).OnComplete(() =>
+            {
+                DropItem();
+            });
+
+            for(int i = 0; i < ItemSlotList.Count; i++)
+            {
+                ItemSlotList[i].SetOccupyingItem(this);
+            }
+        }
+        else
+        {
+            Tween.Position(transform, _startDragPosition, .5f).OnComplete(() =>
+            {
+                DropItem();
+            });
+            if (!GameManager.Instance.ItemManager.ItemList.Contains(this)) GameManager.Instance.ItemManager.ItemList.Add(this);
+        }
+
         SetSellIcon(false);
         SetDestroyIcon(false);
-        if (!GameManager.Instance.ItemManager.ItemList.Contains(this)) GameManager.Instance.ItemManager.ItemList.Add(this);
+    }
+
+    public void ClearOccupiedSlots()
+    {
+        for (int i = 0; i < ItemSlotList.Count; i++)
+        {
+            ItemSlotList[i].SetOccupyingItem(null);
+        }
+        ItemSlotList.Clear();
     }
 
     public override void DestroyItem()

@@ -1,10 +1,12 @@
 using DG.Tweening;
 using Sirenix.OdinInspector;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ItemBehavior : MonoBehaviour
 {
     public ItemInstance Item;
+
     [SerializeField] protected Collider2D _collider;
     [SerializeField] protected SpriteRenderer _spriteRenderer;
 
