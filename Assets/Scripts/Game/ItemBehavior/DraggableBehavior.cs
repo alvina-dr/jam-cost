@@ -20,7 +20,6 @@ public class DraggableBehavior : ItemBehavior
     public List<ItemSlot> ItemSlotList = new();
 
     public List<ItemSlot> FormerItemSlotList = new();
-    
 
     public override void Setup(ItemData itemData)
     {
@@ -52,11 +51,6 @@ public class DraggableBehavior : ItemBehavior
                 SetSellIcon(true);
                 SetDestroyIcon(false);
             }
-            //if (GameManager.Instance.DepotOverCheck.IsOver() || (Input.mousePosition.x >= Screen.width && Input.mousePosition.y >= 0 && Input.mousePosition.y <= Screen.height))
-            //{
-            //    if (GameManager.Instance.ScavengingState.SelectedItemList.Count + 1 > GameManager.Instance.GetDepotSize()) _sellIcon.color = Color.grey;
-            //    else _sellIcon.color = Color.green;
-            //}
             else if (!GameManager.Instance.CrateOverCheck.IsOver())
             {
                 SetSellIcon(false);
@@ -66,6 +60,12 @@ public class DraggableBehavior : ItemBehavior
             {
                 SetSellIcon(false);
                 SetDestroyIcon(false);
+            }
+
+            if (Input.GetMouseButtonDown(1))
+            {
+                float rotation = Mathf.RoundToInt(transform.localEulerAngles.z / 90) * 90 - 90;
+                Tween.LocalEulerAngles(transform, transform.localEulerAngles, new Vector3(0, 0, rotation), .3f);
             }
         }
     }
@@ -122,8 +122,9 @@ public class DraggableBehavior : ItemBehavior
         _dragOffset = transform.position - Camera.main.ScreenToWorldPoint(Input.mousePosition);
         GameManager.Instance.SelectedItem = this;
         _collider.enabled = false;
-        PrimeTween.Tween.Scale(_spriteRenderer.transform, 1.3f, .4f, Ease.OutBack, useUnscaledTime:true);
-        PrimeTween.Tween.LocalRotation(transform, Quaternion.identity, .4f);
+        Tween.Scale(_spriteRenderer.transform, 1.3f, .4f, Ease.OutBack, useUnscaledTime:true);
+        float rotation = Mathf.RoundToInt(transform.localEulerAngles.z / 90) * 90;
+        Tween.LocalEulerAngles(transform, transform.localEulerAngles, new Vector3(0, 0, rotation), .4f);
         gameObject.layer = LayerMask.NameToLayer("FrontItem");
         _spriteRenderer.sortingLayerName = "Front";
         _shadowSpriteRenderer.sortingLayerName = "Front";

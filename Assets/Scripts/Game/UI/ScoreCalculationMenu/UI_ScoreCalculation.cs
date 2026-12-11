@@ -16,7 +16,7 @@ public class UI_ScoreCalculation : UI_Menu
     public Transform RoundScoreParent;
     public UI_TextValue RoundScoreText;
     public UI_TextValue AddScoreText;
-    public UI_TextValue MultiplyScoreText;
+    //public UI_TextValue MultiplyScoreText;
     public UI_Combination CurrentCombinationInfo;
 
     [Header("Score colors")]
@@ -35,12 +35,12 @@ public class UI_ScoreCalculation : UI_Menu
     public override void OpenMenu()
     {
         //ConfirmButton.gameObject.SetActive(true);
-        ContinueButton.gameObject.SetActive(false);
+        //ContinueButton.gameObject.SetActive(false);
 
         base.OpenMenu();
 
-        RoundScoreText.SetTextValue($"{0}", false);
-        RoundScoreParent.gameObject.SetActive(false);
+        //RoundScoreText.SetTextValue($"{0}", false);
+        //RoundScoreParent.gameObject.SetActive(false);
 
         CurrentCombinationInfo.Reset();
     }

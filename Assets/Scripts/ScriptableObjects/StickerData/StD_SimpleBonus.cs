@@ -22,8 +22,10 @@ public class StD_SimpleBonus : StickerData
             ScoreCalculationManager.Instance.CountSequence.ChainDelay(.5f);
             ScoreCalculationManager.Instance.CountSequence.ChainCallback(() =>
             {
-                GameManager.Instance.UIManager.BagMenu.AddScoreText.SetTextValue(ScoreCalculationManager.Instance.BaseScore.ToString());
-                GameManager.Instance.UIManager.BagMenu.AddScoreText.ScaleAnim(2f, .3f);
+                GameManager.Instance.UIManager.CombinationBaseScore.SetTextValue($"{ScoreCalculationManager.Instance.BaseScore}");
+                GameManager.Instance.UIManager.CombinationBaseScore.ScaleAnim(2f, .3f);
+                //GameManager.Instance.UIManager.BagMenu.AddScoreText.SetTextValue(ScoreCalculationManager.Instance.BaseScore.ToString());
+                //GameManager.Instance.UIManager.BagMenu.AddScoreText.ScaleAnim(2f, .3f);
             });
         }
 
@@ -43,8 +45,10 @@ public class StD_SimpleBonus : StickerData
             ScoreCalculationManager.Instance.CountSequence.ChainDelay(.5f);
             ScoreCalculationManager.Instance.CountSequence.ChainCallback(() =>
             {
-                GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.SetTextValue(ScoreCalculationManager.Instance.MultiplierScore.ToString());
-                GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.ScaleAnim(2f, .3f);
+                GameManager.Instance.UIManager.CombinationMultiplierScore.SetTextValue($"{ScoreCalculationManager.Instance.MultiplierScore}");
+                GameManager.Instance.UIManager.CombinationMultiplierScore.ScaleAnim(2f, .3f);
+                //GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.SetTextValue(ScoreCalculationManager.Instance.MultiplierScore.ToString());
+                //GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.ScaleAnim(2f, .3f);
             });
         }
 

@@ -1,10 +1,8 @@
 using MoreMountains.Feedbacks;
 using PrimeTween;
 using Sirenix.OdinInspector;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
@@ -57,21 +55,22 @@ public class ScoreCalculationManager : MonoBehaviour
 
         Setup();
 
-        _sortingGroup.sortingLayerName = "ScoreCalculation";
-        Tween.LocalPositionY(transform, 0, .5f).OnComplete(() =>
-        {
-            GameManager.Instance.ItemManager.HideItems();
-            GameManager.Instance.CrateOverCheck.gameObject.SetActive(false);
-            GameManager.Instance.DepotOverCheck.gameObject.SetActive(false);
-        });
-        Tween.Delay(.7f, () => BonusHandManager.Instance.Show());
+        //_sortingGroup.sortingLayerName = "ScoreCalculation";
+        //Tween.LocalPositionY(transform, 0, .5f).OnComplete(() =>
+        //{
+        //GameManager.Instance.ItemManager.HideItems();
+        //GameManager.Instance.CrateOverCheck.gameObject.SetActive(false);
+        //GameManager.Instance.DepotOverCheck.gameObject.SetActive(false);
+        //});
+        BonusHandManager.Instance.Show();
+        //Tween.Delay(.7f, () => BonusHandManager.Instance.Show());
 
         GameManager.Instance.UIManager.BagMenu.OpenMenu();
 
         GameManager.Instance.UIManager.ScoreBarValue.SetBarValue(GameManager.Instance.CurrentScore, GameManager.Instance.GoalScore, false);
         GameManager.Instance.UIManager.ScoreTextValue.SetTextValue($"{GameManager.Instance.CurrentScore} / {GameManager.Instance.GoalScore}", false);
 
-        GameManager.Instance.ScavengingState.CleanSelectedItemList();
+        //GameManager.Instance.ScavengingState.CleanSelectedItemList();
         GameManager.Instance.ScavengingState.UpdateItemNumberText();
 
         List<Item_ScoreCalculation> chosenItemSlotList = GetChosenItemList();
@@ -87,38 +86,23 @@ public class ScoreCalculationManager : MonoBehaviour
         {
             BaseScore = CurrentCombinationData.BaseScore;
             MultiplierScore = CurrentCombinationData.MultiplierScore;
-            GameManager.Instance.UIManager.BagMenu.CurrentCombinationInfo.Setup(CurrentCombinationData);
+            //GameManager.Instance.UIManager.BagMenu.CurrentCombinationInfo.Setup(CurrentCombinationData);
         }
 
-        GameManager.Instance.UIManager.BagMenu.AddScoreText.SetTextValue($"{BaseScore}", false);
-        GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.SetTextValue($"{MultiplierScore}", false);
+        //GameManager.Instance.UIManager.BagMenu.AddScoreText.SetTextValue($"{BaseScore}", false);
+        //GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.SetTextValue($"{MultiplierScore}", false);
 
-        Tween.Delay(1f, () => CountScore());
+        Tween.Delay(.5f, () => CountScore());
     }
 
     public void Setup()
     {
         List<ItemInstance> bagItemList = GameManager.Instance.ScavengingState.GetItemInstanceList();
-
-        int size = GameManager.Instance.GetDepotSize();
+        _itemList = GameManager.Instance.ScavengingState.GetItemScoreCalculationList();
 
         for (int i = 0; i < _itemList.Count; i++)
         {
-            if (i < bagItemList.Count)
-            {
-                _itemList[i].Setup(bagItemList[i]);
-            }
-            else
-            {
-                _itemList[i].gameObject.SetActive(false);
-            }
-        }
-
-        List<Item_ScoreCalculation> activeItemList = _itemList.FindAll(x => x.gameObject.activeSelf);
-        for (int i = 0; i < activeItemList.Count; i++)
-        {
-            float totalSpace = _itemSpace * (activeItemList.Count - 1) + _itemSize * activeItemList.Count;
-            activeItemList[i].transform.localPosition = new Vector3((i * _itemSpace) + (i * _itemSize + _itemSize / 2) - totalSpace / 2, 0);
+            _itemList[i].Setup(bagItemList[i]);
         }
     }
 
@@ -192,6 +176,8 @@ public class ScoreCalculationManager : MonoBehaviour
         GameManager.Instance.UIManager.BagMenu.RoundScoreText.SetTextValue($"{_roundScore}", false);
         GameManager.Instance.UIManager.BagMenu.RoundScoreParent.gameObject.SetActive(true);
 
+        CheckFullCrateBonus();
+
         CountItems();
 
         CheckFinalBonus();
@@ -200,9 +186,12 @@ public class ScoreCalculationManager : MonoBehaviour
         CountSequence.ChainCallback(() =>
         {
             _roundScore = Mathf.RoundToInt(BaseScore * MultiplierScore);
+            GameManager.Instance.UIManager.CombinationBaseScore.SetTextValue($"{0}");
+            GameManager.Instance.UIManager.CombinationMultiplierScore.SetTextValue($"{0}");
+            GameManager.Instance.UIManager.CombinationName.SetTextValue(string.Empty);
             GameManager.Instance.UIManager.BagMenu.RoundScoreText.SetTextValueNumber(0, _roundScore);
-            GameManager.Instance.UIManager.BagMenu.AddScoreText.SetTextValue("0");
-            GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.SetTextValue("0");
+            //GameManager.Instance.UIManager.BagMenu.AddScoreText.SetTextValue("0");
+            //GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.SetTextValue("0");
         });
 
         //CountTotalScoreBonus();
@@ -241,6 +230,29 @@ public class ScoreCalculationManager : MonoBehaviour
         //_animationTimeScale = 5.0f / (float)totalAnimation;
     }
 
+    public void CheckFullCrateBonus()
+    {
+        if (GridManager.Instance.IsGridFull())
+        {
+            Debug.Log("grid is full");
+            CountSequence.ChainDelay(.3f);
+            CountSequence.ChainCallback(() =>
+            {
+                GameManager.Instance.UIManager.TextPopperManager_Info.PopText("Full Crate !!", GameManager.Instance.DepotOverCheck.transform.position, Color.white, UI_TextPopper.AnimSpeed.Quick);
+            });
+            CountSequence.ChainDelay(.3f);
+            CountSequence.ChainCallback(() =>
+            {
+                SaveManager.Instance.AddPP(1, GameManager.Instance.DepotOverCheck.transform.position);
+            });
+            CountSequence.ChainDelay(.5f);
+        }
+        else
+        {
+            Debug.Log("grid NOT FULL");
+        }
+    }
+
     public void CountItems()
     {
         List<Item_ScoreCalculation> chosenItemSlotList = GetChosenItemList();
@@ -266,8 +278,10 @@ public class ScoreCalculationManager : MonoBehaviour
                 CountSequence.ChainDelay(.3f);
                 CountSequence.ChainCallback(() =>
                 {
-                    GameManager.Instance.UIManager.BagMenu.AddScoreText.ScaleAnim(2f, .3f);
-                    GameManager.Instance.UIManager.BagMenu.AddScoreText.SetTextValue(BaseScore.ToString());
+                    GameManager.Instance.UIManager.CombinationBaseScore.SetTextValue($"{BaseScore}");
+                    GameManager.Instance.UIManager.CombinationBaseScore.ScaleAnim(2f, .3f);
+                    //GameManager.Instance.UIManager.BagMenu.AddScoreText.SetTextValue(BaseScore.ToString());
+                    //GameManager.Instance.UIManager.BagMenu.AddScoreText.ScaleAnim(2f, .3f);
                 });
             }
 
@@ -285,8 +299,10 @@ public class ScoreCalculationManager : MonoBehaviour
                 CountSequence.ChainDelay(.3f);
                 CountSequence.ChainCallback(() =>
                 {
-                    GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.ScaleAnim(2f, .3f);
-                    GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.SetTextValue(MultiplierScore.ToString());
+                    GameManager.Instance.UIManager.CombinationMultiplierScore.SetTextValue($"{MultiplierScore}");
+                    GameManager.Instance.UIManager.CombinationMultiplierScore.ScaleAnim(2f, .3f);
+                    //GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.ScaleAnim(2f, .3f);
+                    //GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.SetTextValue(MultiplierScore.ToString());
                 });
             }
 
@@ -381,8 +397,10 @@ public class ScoreCalculationManager : MonoBehaviour
                 CountSequence.ChainDelay(.5f);
                 CountSequence.ChainCallback(() =>
                 {
-                    GameManager.Instance.UIManager.BagMenu.AddScoreText.SetTextValue(BaseScore.ToString());
-                    GameManager.Instance.UIManager.BagMenu.AddScoreText.ScaleAnim(2f, .3f);
+                    GameManager.Instance.UIManager.CombinationBaseScore.SetTextValue($"{BaseScore}");
+                    GameManager.Instance.UIManager.CombinationBaseScore.ScaleAnim(2f, .3f);
+                    //GameManager.Instance.UIManager.BagMenu.AddScoreText.SetTextValue(BaseScore.ToString());
+                    //GameManager.Instance.UIManager.BagMenu.AddScoreText.ScaleAnim(2f, .3f);
                 });
             }
 
@@ -402,8 +420,10 @@ public class ScoreCalculationManager : MonoBehaviour
                 CountSequence.ChainDelay(.5f);
                 CountSequence.ChainCallback(() =>
                 {
-                    GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.SetTextValue(MultiplierScore.ToString());
-                    GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.ScaleAnim(2f, .3f);
+                    GameManager.Instance.UIManager.CombinationMultiplierScore.SetTextValue($"{MultiplierScore}");
+                    GameManager.Instance.UIManager.CombinationMultiplierScore.ScaleAnim(2f, .3f);
+                    //GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.SetTextValue(MultiplierScore.ToString());
+                    //GameManager.Instance.UIManager.BagMenu.MultiplyScoreText.ScaleAnim(2f, .3f);
                 });
             }
 
@@ -471,24 +491,24 @@ public class ScoreCalculationManager : MonoBehaviour
     #endregion
 
 #if UNITY_EDITOR
-    [Button]
-    public void Instantiate(int number)
-    {
-        for (int i = 0; i < _itemList.Count; i++)
-        {
-            DestroyImmediate(_itemList[i].gameObject);
-        }
+    //[Button]
+    //public void Instantiate(int number)
+    //{
+    //    for (int i = 0; i < _itemList.Count; i++)
+    //    {
+    //        DestroyImmediate(_itemList[i].gameObject);
+    //    }
 
-        _itemList.Clear();
+    //    _itemList.Clear();
 
-        for (int i = 0; i < number; i++)
-        {
-            Item_ScoreCalculation bonusBehavior = PrefabUtility.InstantiatePrefab(_itemPrefab, _itemParent) as Item_ScoreCalculation;
-            float totalSpace = _itemSpace * (number - 1) + _itemSize * number;
-            bonusBehavior.transform.localPosition = new Vector3((i * _itemSpace) + (i * _itemSize + _itemSize / 2) - totalSpace / 2, 0);
-            _itemList.Add(bonusBehavior);
-        }
-    }
+    //    for (int i = 0; i < number; i++)
+    //    {
+    //        Item_ScoreCalculation bonusBehavior = PrefabUtility.InstantiatePrefab(_itemPrefab, _itemParent) as Item_ScoreCalculation;
+    //        float totalSpace = _itemSpace * (number - 1) + _itemSize * number;
+    //        bonusBehavior.transform.localPosition = new Vector3((i * _itemSpace) + (i * _itemSize + _itemSize / 2) - totalSpace / 2, 0);
+    //        _itemList.Add(bonusBehavior);
+    //    }
+    //}
 
     [Button]
     public void DebugShowOrHide()

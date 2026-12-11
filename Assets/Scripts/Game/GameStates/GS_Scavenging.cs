@@ -113,7 +113,15 @@ public class GS_Scavenging : GameState
         return itemDataList;
     }
 
-
+    public List<Item_ScoreCalculation> GetItemScoreCalculationList()
+    {
+        List<Item_ScoreCalculation> itemScoreCalculation = new();
+        for (int i = 0; i < SelectedItemList.Count; i++)
+        {
+            itemScoreCalculation.Add(SelectedItemList[i].ScoreCalculation);
+        }
+        return itemScoreCalculation;
+    }
 
     public void CleanSelectedItemList()
     {
@@ -126,18 +134,18 @@ public class GS_Scavenging : GameState
 
     public void UpdateItemNumberText()
     {
-        if (SelectedItemList.Count >= GameManager.Instance.GetDepotSize())
-        {
-            _itemNumberText.color = new Color(1, 0.8892186f, 0.0660376f);
-            _depotSprite.color = new Color32(213, 213, 213, 255);
-        }
-        else
-        {
-            _itemNumberText.color = new Color32(237, 223, 205, 255);
-            _depotSprite.color = Color.white;
-        }
+        //if (SelectedItemList.Count >= GameManager.Instance.GetDepotSize())
+        //{
+        //    _itemNumberText.color = new Color(1, 0.8892186f, 0.0660376f);
+        //    _depotSprite.color = new Color32(213, 213, 213, 255);
+        //}
+        //else
+        //{
+        //    _itemNumberText.color = new Color32(237, 223, 205, 255);
+        //    _depotSprite.color = Color.white;
+        //}
 
-        _itemNumberTextValue.SetTextValue(SelectedItemList.Count + "/" + GameManager.Instance.GetDepotSize());
+        //_itemNumberTextValue.SetTextValue(SelectedItemList.Count + "/" + GameManager.Instance.GetDepotSize());
     }
 
     public void UpdateCombinationText(CombinationData combinationData)

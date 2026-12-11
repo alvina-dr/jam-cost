@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 64930133a23bc224c83315ad0587b902
+guid: 4070d61eaff567c44b026d81943ba6e6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5500834016269285350
-    second: ISO_PETIT_0
+      213: 721456306010442108
+    second: CARRE_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ISO_PETIT_0
+      name: CARRE_0
       rect:
         serializedVersion: 2
-        x: 803
-        y: 359
-        width: 326
-        height: 383
+        x: 0
+        y: 0
+        width: 114
+        height: 114
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6e7bd14a463e65c40800000000000000
-      internalID: 5500834016269285350
+      spriteID: c79c7b810b0230a00800000000000000
+      internalID: 721456306010442108
       vertices: []
       indices: 
       edges: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ISO_PETIT_0: 5500834016269285350
+      CARRE_0: 721456306010442108
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,6 +1,5 @@
 using DG.Tweening;
 using Sirenix.OdinInspector;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ItemBehavior : MonoBehaviour
@@ -16,15 +15,9 @@ public class ItemBehavior : MonoBehaviour
     [SerializeField] protected Vector3 _flyingOffset;
     [SerializeField] protected SpriteRenderer _shadowSpriteRenderer;
 
-    [Header("Materials")]
-    [SerializeField] private Material _family1Material;
-    [SerializeField] private Material _family2Material;
-    [SerializeField] private Material _family3Material;
-    [SerializeField] private Material _family4Material;
-    [SerializeField] private Material _familyGarbageMaterial;
-    [SerializeField] private Material _clickableMaterial;
-
     [SerializeField] protected Vector3 _tooltipOffset;
+
+    public Item_ScoreCalculation ScoreCalculation;
 
     public virtual void Setup(ItemData itemData)
     {
@@ -39,28 +32,7 @@ public class ItemBehavior : MonoBehaviour
         _shadowSpriteRenderer.sortingLayerName = _spriteRenderer.sortingLayerName;
         _shadowSpriteRenderer.sortingOrder = _spriteRenderer.sortingOrder - 1;
 
-        switch (Item.Data.Save.Family())
-        {
-            case ItemFamily.None:
-                _spriteRenderer.material = _family1Material;
-                break;
-            case ItemFamily.Blue:
-                _spriteRenderer.material = _family2Material;
-                break;
-            case ItemFamily.Red:
-                _spriteRenderer.material = _family3Material;
-                break;
-            case ItemFamily.Green:
-                _spriteRenderer.material = _family4Material;
-                break;
-            case ItemFamily.Garbage:
-                _spriteRenderer.material = _familyGarbageMaterial;
-                break;
-            case ItemFamily.Clickable:
-                _spriteRenderer.material = _clickableMaterial;
-                break;
-        }
-
+        _spriteRenderer.material = GameDirector.GetFamilyMaterial(Item.Data.Save.Family());
     }
 
     public void SetTag(ItemTagData tagData)

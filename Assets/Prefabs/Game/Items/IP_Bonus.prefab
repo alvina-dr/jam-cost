@@ -5133,6 +5133,7 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 0}
     - {fileID: 8622150064227498991, guid: a7baf07a41069234a8d382ebd7b43e0c, type: 3}
+    - {fileID: 1201444392419419192, guid: a7baf07a41069234a8d382ebd7b43e0c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8398285832656589755, guid: a7baf07a41069234a8d382ebd7b43e0c, type: 3}
@@ -5184,7 +5185,9 @@ MonoBehaviour:
   _collectParticles: {fileID: 3642709651322272509}
   _collectSound: {fileID: 8300000, guid: 0fc69976e44ac9a459408b1e794c0ed5, type: 3}
   _maxScale: 0.3
-  BonusData: {fileID: 0}
+  BonusInstance:
+    Data: {fileID: 0}
+    StickerList: []
 --- !u!60 &3612756650685516395 stripped
 PolygonCollider2D:
   m_CorrespondingSourceObject: {fileID: 8256978997658704428, guid: a7baf07a41069234a8d382ebd7b43e0c, type: 3}

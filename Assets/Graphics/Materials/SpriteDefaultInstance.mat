@@ -60,7 +60,7 @@ Material:
     - _DitheringShape_Mid: 2.46
     - _DitheringSize: 0
     - _DitheringStrength: 0
-    - _DitheringStrength_Dark: 0.32
+    - _DitheringStrength_Dark: -0.14
     - _DitheringStrength_Light: -0.38
     - _DitheringStrength_Mid: 0.25
     - _ITEMTAG: 0

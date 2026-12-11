@@ -11,7 +11,7 @@ public class GS_ScoreCalculation : GameState
         AudioManager.Instance.StopClockSound();
         AudioManager.PlaySound(AudioManager.Instance.EndRound);
         if (GameManager.Instance.SelectedItem != null) GameManager.Instance.SelectedItem.EndDrag();
-        GameManager.Instance.UIManager.HUD_Game.gameObject.SetActive(false);
+        //GameManager.Instance.UIManager.HUD_Game.gameObject.SetActive(false);
 
         Tween.Delay(1f, () => ScoreCalculationManager.Instance.Show());
 
@@ -35,8 +35,10 @@ public class GS_ScoreCalculation : GameState
     public override void ExitState()
     {
         base.ExitState();
+        GameManager.Instance.ScavengingState.CleanSelectedItemList();
         GameManager.Instance.UIManager.HUD_Game.gameObject.SetActive(true);
         ScoreCalculationManager.Instance.Hide();
         SaveManager.CurrentSave.GameFirstTimeRoundPlayed = true;
+        GridManager.Instance.ResetGrid();
     }
 }

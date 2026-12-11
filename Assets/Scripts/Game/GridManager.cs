@@ -26,6 +26,7 @@ public class GridManager : MonoBehaviour
     public List<ItemSlot> ItemSlotList = new();
     [SerializeField] private ItemSlot _itemSlotPrefab;
     [SerializeField] private Vector2 _size;
+    const float CHECK_DISTANCE = .71f;
 
     public bool TryGridPlacement(DraggableBehavior item)
     {
@@ -33,7 +34,7 @@ public class GridManager : MonoBehaviour
         List<ItemSlot> itemSlotList = new();
         for (int i = 0; i < item.ItemPointList.Count; i++)
         {
-            ItemSlot itemSlot = ItemSlotList.Find(x => Vector2.Distance(x.transform.position, item.ItemPointList[i].transform.position) < .5f);
+            ItemSlot itemSlot = ItemSlotList.Find(x => Vector2.Distance(x.transform.position, item.ItemPointList[i].transform.position) < CHECK_DISTANCE);
             
             bool slotFree = itemSlot != null;
             if (itemSlot != null)
@@ -43,7 +44,6 @@ public class GridManager : MonoBehaviour
 
             if (itemSlot == null || !slotFree)
             {
-                Debug.Log("cant place item here");
                 return false;
             }
             else
@@ -77,7 +77,7 @@ public class GridManager : MonoBehaviour
         List<ItemSlot> itemSlotList = new();
         for (int i = 0; i < item.ItemPointList.Count; i++)
         {
-            ItemSlot itemSlot = ItemSlotList.Find(x => Vector2.Distance(x.transform.position, item.ItemPointList[i].transform.position) < .5f);
+            ItemSlot itemSlot = ItemSlotList.Find(x => Vector2.Distance(x.transform.position, item.ItemPointList[i].transform.position) < CHECK_DISTANCE);
 
             bool slotFree = itemSlot != null;
             if (itemSlot != null)
@@ -87,7 +87,6 @@ public class GridManager : MonoBehaviour
 
             if (itemSlot == null || !slotFree)
             {
-                Debug.Log("cant place item here");
                 return false;
             }
             else
@@ -102,6 +101,20 @@ public class GridManager : MonoBehaviour
         }
 
         return true;
+    }
+
+    public void ResetGrid()
+    {
+        for (int i = 0; i < ItemSlotList.Count; i++)
+        {
+            ItemSlotList[i].SetOccupyingItem(null);
+        }
+    }
+
+    public bool IsGridFull()
+    {
+        if (ItemSlotList.Find(x => x.OccupyingItem == null) != null) return false;
+        else return true;
     }
 
     [Button]

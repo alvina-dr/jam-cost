@@ -26,6 +26,14 @@ public class GameDirector : MonoBehaviour
     public Color AddColor;
     public Color MultiplyColor;
 
+    [Header("Materials")]
+    [SerializeField] private Material _family1Material;
+    [SerializeField] private Material _family2Material;
+    [SerializeField] private Material _family3Material;
+    [SerializeField] private Material _family4Material;
+    [SerializeField] private Material _familyGarbageMaterial;
+    [SerializeField] private Material _clickableMaterial;
+
     private void Start()
     {
         
@@ -51,6 +59,27 @@ public class GameDirector : MonoBehaviour
         }
 
         return Rarity.Common;
+    }
+
+    public static Material GetFamilyMaterial(ItemFamily family)
+    {
+        switch (family)
+        {
+            case ItemFamily.None:
+                return Instance._family1Material;
+            case ItemFamily.Blue:
+                return Instance._family2Material;
+            case ItemFamily.Red:
+                return Instance._family3Material;
+            case ItemFamily.Green:
+                return Instance._family4Material;
+            case ItemFamily.Garbage:
+                return Instance._familyGarbageMaterial;
+            case ItemFamily.Clickable:
+                return Instance._clickableMaterial;
+        }
+
+        return Instance._family1Material;
     }
 }
 
