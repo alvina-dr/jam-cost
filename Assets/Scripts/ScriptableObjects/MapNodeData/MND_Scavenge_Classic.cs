@@ -13,7 +13,7 @@ public class MND_Scavenge_Classic : MapNodeData
     {
         ItemManager itemManager = GameManager.Instance.ItemManager;
 
-        List<ItemData> itemDataList = ItemDirector.Instance.GetRandomItemDataList(number);
+        List<ItemData> itemDataList = ItemDirector.Instance.GetRandomItemDataList(number, GameManager.Instance.ItemManager.TrashedItemList.Count);
 
         Random.InitState(SaveManager.CurrentSave.CurrentRun.RandomSeed + SaveManager.CurrentSave.CurrentRun.CurrentNode + GameManager.Instance.ItemManager.TrashedItemList.Count);
         for (int i = 0; i < itemDataList.Count; i++)

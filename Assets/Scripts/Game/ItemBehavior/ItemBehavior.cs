@@ -64,6 +64,7 @@ public class ItemBehavior : MonoBehaviour
 
     public bool CanClickItem()
     {
+        if (Intro_ScavengeManager.Instance != null) return true;
         if (DialogueManager.Instance.DialogueRunner.IsDialogueRunning) return false;
         if (GameManager.Instance.CurrentGameState == GameManager.Instance.ScavengingState)
         {
@@ -77,12 +78,11 @@ public class ItemBehavior : MonoBehaviour
     protected virtual void OnMouseEnter()
     {
         if (!CanClickItem()) return;
+        if (Intro_ScavengeManager.Instance != null) return;
         if (GameManager.Instance.SelectedItem != null) return;
 
         TooltipManager.Instance.ShowTooltip(Item, transform.position, _tooltipOffset);
         
-        if (GameManager.Instance.SelectedItem != null) return;
-
         Color color = _spriteRenderer.material.GetColor("_OutlineColor");
         color = new Color(color.r, color.g, color.b, 1);
         _spriteRenderer.material.SetColor("_OutlineColor", color);
@@ -90,6 +90,8 @@ public class ItemBehavior : MonoBehaviour
 
     protected virtual void OnMouseExit()
     {
+        if (Intro_ScavengeManager.Instance != null) return;
+
         TooltipManager.Instance.HideTooltip();
 
         if (!CanClickItem()) return;

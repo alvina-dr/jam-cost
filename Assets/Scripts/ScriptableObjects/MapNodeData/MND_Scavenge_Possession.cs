@@ -17,7 +17,7 @@ public class MND_Scavenge_Possession : MND_Scavenge_Classic
     {
         ItemManager itemManager = GameManager.Instance.ItemManager;
 
-        List<ItemData> itemDataList = ItemDirector.Instance.GetRandomItemDataList(number);
+        List<ItemData> itemDataList = ItemDirector.Instance.GetRandomItemDataList(number, GameManager.Instance.ItemManager.TrashedItemList.Count);
         for (int i = 0; i < itemDataList.Count; i++)
         {
             ItemBehavior itemBehavior = Instantiate(itemDataList[i].Prefab);

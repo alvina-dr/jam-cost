@@ -35,9 +35,9 @@ public class ItemDirector : MonoBehaviour
         }
     }
 
-    public List<ItemData> GetRandomItemDataList(int listSize)
+    public List<ItemData> GetRandomItemDataList(int listSize, int randomSeed = 0)
     {
-        Random.InitState(SaveManager.CurrentSave.CurrentRun.RandomSeed + SaveManager.CurrentSave.CurrentRun.CurrentNode + GameManager.Instance.ItemManager.TrashedItemList.Count);
+        Random.InitState(SaveManager.CurrentSave.CurrentRun.RandomSeed + SaveManager.CurrentSave.CurrentRun.CurrentNode + randomSeed );
         List<ItemData> itemAvailableList = new(ItemDataDictionary.Values);
         List<ItemData> itemReturnList = new();
 

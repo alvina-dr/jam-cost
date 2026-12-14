@@ -46,21 +46,21 @@ public class DraggableBehavior : ItemBehavior
             Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             transform.position = mouseWorldPosition + _dragOffset;
 
-            if (GridManager.Instance.CheckPlacementPossible(this))
-            {
-                SetSellIcon(true);
-                SetDestroyIcon(false);
-            }
-            else if (!GameManager.Instance.CrateOverCheck.IsOver())
-            {
-                SetSellIcon(false);
-                SetDestroyIcon(true);
-            }
-            else
-            {
-                SetSellIcon(false);
-                SetDestroyIcon(false);
-            }
+            //if (GridManager.Instance.CheckPlacementPossible(this))
+            //{
+            //    SetSellIcon(true);
+            //    SetDestroyIcon(false);
+            //}
+            //else if (!GameManager.Instance.CrateOverCheck.IsOver())
+            //{
+            //    SetSellIcon(false);
+            //    SetDestroyIcon(true);
+            //}
+            //else
+            //{
+            //    SetSellIcon(false);
+            //    SetDestroyIcon(false);
+            //}
 
             if (Input.GetMouseButtonDown(1))
             {
@@ -88,6 +88,7 @@ public class DraggableBehavior : ItemBehavior
     protected override void OnMouseEnter()
     {
         base.OnMouseEnter();
+        if (Intro_ScavengeManager.Instance != null) return;
         if (!CanClickItem()) return;
         if (GameManager.Instance.SelectedItem != null) return;
     }
@@ -95,6 +96,7 @@ public class DraggableBehavior : ItemBehavior
     protected override void OnMouseExit()
     {
         base.OnMouseExit();
+        if (Intro_ScavengeManager.Instance != null) return;
         if (!CanClickItem()) return;
         if (GameManager.Instance.SelectedItem != null) return;
     }
@@ -120,7 +122,7 @@ public class DraggableBehavior : ItemBehavior
         _isDragging = true;
         _startDragPosition = transform.position;
         _dragOffset = transform.position - Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        GameManager.Instance.SelectedItem = this;
+        if (GameManager.Instance) GameManager.Instance.SelectedItem = this;
         _collider.enabled = false;
         Tween.Scale(_spriteRenderer.transform, 1.3f, .4f, Ease.OutBack, useUnscaledTime:true);
         float rotation = Mathf.RoundToInt(transform.localEulerAngles.z / 90) * 90;
@@ -132,12 +134,15 @@ public class DraggableBehavior : ItemBehavior
         _spriteRenderer.maskInteraction = SpriteMaskInteraction.None;
         _shadowSpriteRenderer.maskInteraction = SpriteMaskInteraction.None;
         AudioManager.Instance.PlaySFXSound(_pickUpSound);
-        GameManager.Instance.ScavengingState.RemoveItemFromSelectedList(this);
-        if (GameManager.Instance.ItemManager.ItemList.Contains(this)) GameManager.Instance.ItemManager.ItemList.Remove(this);
+        if (GameManager.Instance)
+        {
+            GameManager.Instance.ScavengingState.RemoveItemFromSelectedList(this);
+            if (GameManager.Instance.ItemManager.ItemList.Contains(this)) GameManager.Instance.ItemManager.ItemList.Remove(this);
+        }
 
         if (Item.TagData) Item.TagData.StartDrag(this, _spriteRenderer);
 
-        GameManager.Instance.UpdateCrateItemCount();
+        if (GameManager.Instance) GameManager.Instance.UpdateCrateItemCount();
     }
 
     public void EndDrag()
@@ -145,6 +150,12 @@ public class DraggableBehavior : ItemBehavior
         _isDragging = false;
         _collider.enabled = true;
         if (Item.TagData) Item.TagData.EndDrag(this, _spriteRenderer);
+
+        if (Intro_ScavengeManager.Instance != null)
+        {
+            DropItem();
+            return;
+        }
 
         if (GameManager.Instance.SelectedItem == this) GameManager.Instance.SelectedItem = null;
 
@@ -184,8 +195,16 @@ public class DraggableBehavior : ItemBehavior
         gameObject.layer = LayerMask.NameToLayer("Default");
         _spriteRenderer.sortingLayerName = "Default";
         _shadowSpriteRenderer.sortingLayerName = "Default";
-        SetSortingOrder(GameManager.Instance.ItemManager.TopLayer + 2);
-        GameManager.Instance.ItemManager.TopLayer += 2;
+        if (Intro_ScavengeManager.Instance)
+        {
+            SetSortingOrder(Intro_ScavengeManager.Instance.TopLayer + 2);
+            Intro_ScavengeManager.Instance.TopLayer += 2;
+        }
+        else
+        {
+            SetSortingOrder(GameManager.Instance.ItemManager.TopLayer + 2);
+            GameManager.Instance.ItemManager.TopLayer += 2;
+        }
         AudioManager.Instance.PlaySFXSound(_pickUpSound);
 
         Tween.Scale(_spriteRenderer.transform, 1f, .3f, Ease.InBack, useUnscaledTime: true).OnComplete(() =>
