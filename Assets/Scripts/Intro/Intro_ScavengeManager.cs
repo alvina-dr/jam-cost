@@ -1,3 +1,4 @@
+using PrimeTween;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -25,11 +26,20 @@ public class Intro_ScavengeManager : MonoBehaviour
     [SerializeField] private Vector2 _offset;
     [SerializeField] private List<ItemBehavior> _itemList = new();
 
+    [SerializeField] private float _firstDialogDelay;
+
+    //[SerializeField] private int _firstDialogItemMovedNumber;
+    //private int _itemMovedNumber;
+
     public int TopLayer;
 
     public void Start()
     {
         SpawnItems();
+        Tween.Delay(_firstDialogDelay, () =>
+        {
+            DialogueManager.Instance.DialogueRunner.StartDialogue("Onboarding_Scavenge_1");
+        });
     }
 
     public void SpawnItems()
