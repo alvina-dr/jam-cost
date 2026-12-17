@@ -1,3 +1,4 @@
+using EasyTransition;
 using PrimeTween;
 using System.Collections.Generic;
 using UnityEngine;
@@ -27,6 +28,9 @@ public class Intro_ScavengeManager : MonoBehaviour
     [SerializeField] private List<ItemBehavior> _itemList = new();
 
     [SerializeField] private float _firstDialogDelay;
+    [SerializeField] private float _secondDialogDelay;
+    [SerializeField] private float _endSceneDelay;
+    [SerializeField] private TransitionSettings _transitionSettings;
 
     //[SerializeField] private int _firstDialogItemMovedNumber;
     //private int _itemMovedNumber;
@@ -36,10 +40,30 @@ public class Intro_ScavengeManager : MonoBehaviour
     public void Start()
     {
         SpawnItems();
+
         Tween.Delay(_firstDialogDelay, () =>
         {
             DialogueManager.Instance.DialogueRunner.StartDialogue("Onboarding_Scavenge_1");
+            DialogueManager.Instance.EndDialogueEvent += PlayAgain;
+            Time.timeScale = 0;
         });
+
+        Tween.Delay(_secondDialogDelay, () =>
+        {
+            DialogueManager.Instance.DialogueRunner.StartDialogue("Onboarding_Scavenge_2");
+            DialogueManager.Instance.EndDialogueEvent += PlayAgain;
+            Time.timeScale = 0;
+        });
+
+        Tween.Delay(_endSceneDelay, () =>
+        {
+            SaveManager.Instance.ChangeScene("Clock", _transitionSettings, 0);
+        });
+    }
+
+    public void PlayAgain()
+    {
+        Time.timeScale = 1;
     }
 
     public void SpawnItems()
