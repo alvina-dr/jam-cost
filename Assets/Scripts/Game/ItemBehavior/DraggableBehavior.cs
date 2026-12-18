@@ -159,25 +159,17 @@ public class DraggableBehavior : ItemBehavior
 
         if (GameManager.Instance.SelectedItem == this) GameManager.Instance.SelectedItem = null;
 
-        if (GameManager.Instance.DepotOverCheck.IsOver())
+        if (GridManager.Instance.TryGridPlacement(this))
         {
-            if (GridManager.Instance.TryGridPlacement(this))
-            {
-                GameManager.Instance.ScavengingState.TryAddItemToSelectedList(this);
-                DropItem();
-                transform.parent = GameManager.Instance.DepotOverCheck.transform;
-                GameManager.Instance.ItemManager.ItemList.Remove(this);
-                AudioManager.Instance.PlaySFXSound(_addToTicketSound);
-            }
-            else
-            {
-                GoBackToPreviousPosition();
-            }
+            GameManager.Instance.ScavengingState.TryAddItemToSelectedList(this);
+            DropItem();
+            transform.parent = GameManager.Instance.Depot;
+            GameManager.Instance.ItemManager.ItemList.Remove(this);
+            AudioManager.Instance.PlaySFXSound(_addToTicketSound);
         }
         else if (!GameManager.Instance.CrateOverCheck.IsOver())
         {
-            DestroyItem();
-            AudioManager.Instance.PlaySFXSound(_trashItemSound);
+            GoBackToPreviousPosition();
         }
         else
         {

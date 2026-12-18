@@ -10,7 +10,7 @@ public class ItemSlot : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
-        Gizmos.DrawWireCube(transform.position, Vector3.one);
+        Gizmos.DrawWireCube(transform.position, Vector3.one * 0.84f);
     }
 
     public void SetOccupyingItem(ItemBehavior item)

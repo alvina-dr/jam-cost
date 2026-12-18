@@ -141,7 +141,7 @@ public class ScoreCalculationManager : MonoBehaviour
         
         GameManager.Instance.ItemManager.ShowItems();
         GameManager.Instance.CrateOverCheck.gameObject.SetActive(true);
-        GameManager.Instance.DepotOverCheck.gameObject.SetActive(true);
+        GameManager.Instance.Depot.gameObject.SetActive(true);
         GameManager.Instance.UIManager.BagMenu.CloseMenu();
 
         Tween.LocalPositionY(transform, 10.8f, .5f).OnComplete(() =>
@@ -238,12 +238,12 @@ public class ScoreCalculationManager : MonoBehaviour
             CountSequence.ChainDelay(.3f);
             CountSequence.ChainCallback(() =>
             {
-                GameManager.Instance.UIManager.TextPopperManager_Info.PopText("Full Crate !!", GameManager.Instance.DepotOverCheck.transform.position, Color.white, UI_TextPopper.AnimSpeed.Quick);
+                GameManager.Instance.UIManager.TextPopperManager_Info.PopText("Full Crate !!", GameManager.Instance.Depot.position, Color.white, UI_TextPopper.AnimSpeed.Quick);
             });
             CountSequence.ChainDelay(.3f);
             CountSequence.ChainCallback(() =>
             {
-                SaveManager.Instance.AddPP(1, GameManager.Instance.DepotOverCheck.transform.position);
+                SaveManager.Instance.AddPP(1, GameManager.Instance.Depot.position);
             });
             CountSequence.ChainDelay(.5f);
         }

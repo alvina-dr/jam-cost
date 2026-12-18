@@ -54,8 +54,9 @@ public class GameManager : MonoBehaviour
     public CombinationData FirstCombinationPlayed;
     public CombinationData PreviousCombinationPlayed;
 
+    public Transform Depot;
+
     [Header("Over check")]
-    public OverCheck DepotOverCheck;
     public OverCheck CrateOverCheck;
 
     private void Start()

@@ -27,6 +27,7 @@ public class GridManager : MonoBehaviour
     [SerializeField] private ItemSlot _itemSlotPrefab;
     [SerializeField] private Vector2 _size;
     const float CHECK_DISTANCE = .71f;
+    const float SQUARE_SIZE = 0.90f;
 
     public bool TryGridPlacement(DraggableBehavior item)
     {
@@ -131,7 +132,8 @@ public class GridManager : MonoBehaviour
             for (int j = 0; j < _size.y; j++)
             {
                 ItemSlot itemSlot = PrefabUtility.InstantiatePrefab(_itemSlotPrefab, transform) as ItemSlot;
-                itemSlot.transform.localPosition = new Vector2(i, j);
+                itemSlot.transform.localPosition = new Vector2(i * SQUARE_SIZE, j  * SQUARE_SIZE) - 
+                    new Vector2(_size.x * SQUARE_SIZE / 2 - (SQUARE_SIZE / 2), _size.y * SQUARE_SIZE / 2 - (SQUARE_SIZE / 2));
                 ItemSlotList.Add(itemSlot);
             }
         }
